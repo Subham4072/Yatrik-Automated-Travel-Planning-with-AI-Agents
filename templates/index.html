@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yatrik — Multiagent Travel Planner</title>
+
+    <!-- Editorial + UI Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- Page Load Splash Preloader (separate from main airport background) -->
+    <div id="yatrikPreloader" class="yatrik-preloader" aria-label="Loading Yatrik Multiagent Travel Planner">
+        <div class="preloader-inner">
+            <div class="radar-ring-wrap">
+                <svg class="radar-svg" viewBox="0 0 120 120">
+                    <circle class="radar-track" cx="60" cy="60" r="50" />
+                    <circle class="radar-arc" cx="60" cy="60" r="50" />
+                </svg>
+
+                <div class="orbit-plane">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#fbbf24">
+                        <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                    </svg>
+                </div>
+
+                <div class="preloader-logo">Y</div>
+            </div>
+
+            <div class="preloader-brand">Yatrik<span>.ai</span></div>
+            <p class="preloader-text">Preparing your travel agents...</p>
+            <div class="preloader-bar">
+                <div class="preloader-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Single Airport Background (Actual Website Page Only) -->
+    <div class="page-bg" aria-hidden="true">
+        <div class="bg-airport"></div>
+        <div class="bg-scrim"></div>
+        <div class="grid-overlay"></div>
+
+        <!-- Animated Flight Route & Gliding Plane -->
+        <svg class="flight-paths" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+            <path id="mainRoute" class="route-line route-1" d="M-60 660 Q 420 140 820 390 T 1520 170" />
+            <path class="route-line route-2" d="M-80 260 Q 460 590 960 220 T 1520 560" />
+
+            <g class="gliding-plane">
+                <animateMotion dur="22s" repeatCount="indefinite" rotate="auto">
+                    <mpath href="#mainRoute" />
+                </animateMotion>
+                <path
+                    d="M-12,-4 L-2,-2 L8,-10 L11,-9 L5,-1 L14,0 L16,-4 L18,-4 L17,0 L18,4 L16,4 L14,0 L5,1 L11,9 L8,10 L-2,2 L-12,4 L-10,0 Z"
+                    fill="#fbbf24"
+                    opacity="0.92"
+                />
+            </g>
+        </svg>
+    </div>
+
+    <main class="app-container">
+
+        <!-- Top Navbar -->
+        <header class="navbar reveal">
+            <div class="brand">
+                <span class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-1.2 2.6c-.2.5 0 1.1.5 1.3l6 2.5L6.5 16l-2.7-.5c-.4-.1-.8.1-1 .5L2 17.5l3.5 2 2 3.5 1.5-.8c.4-.2.6-.6.5-1l-.5-2.7 2.7-2.5 2.5 6c.2.5.8.7 1.3.5l2.6-1.2c.5-.2.8-.6.7-1.1Z"/>
+                    </svg>
+                </span>
+                <span class="brand-name">Yatrik<span class="accent">.ai</span></span>
+            </div>
+
+            <div class="nav-right">
+                <button type="button" id="newChatBtn" class="ghost-btn" onclick="resetThread()" title="Start a fresh trip thread">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+                    </svg>
+                    <span>New Trip</span>
+                </button>
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    <span>Agents Online</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section reveal delay-1">
+            <div class="eyebrow">
+                <span class="eyebrow-pulse"></span>
+                Yatrik · Multiagent Travel Planner
+            </div>
+
+            <h1>
+                Craft your next journey<br>
+                <span class="gradient-text">without the spreadsheets.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Live flight intelligence, curated hotel picks, and day-by-day itineraries orchestrated by autonomous AI agents in seconds.
+            </p>
+        </section>
+
+        <!-- Interactive Planner Card -->
+        <section class="planner-card reveal delay-2">
+            <div class="card-header">
+                <div>
+                    <h2>Where are we heading?</h2>
+                    <p>Include origin, destination, duration, and budget for the sharpest itinerary.</p>
+                </div>
+                <div class="shortcut-hint">
+                    <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to send
+                </div>
+            </div>
+
+            <div class="input-wrapper">
+                <textarea
+                    id="userInput"
+                    rows="4"
+                    placeholder="e.g., Plan a complete 7-day Japan trip from Bangladesh including flights, hotels, and sightseeing under 2 lakhs..."
+                ></textarea>
+
+                <div class="input-footer">
+                    <span id="charCount" class="char-count">0 chars</span>
+
+                    <button type="button" id="sendBtn" onclick="sendMessage()">
+                        <span id="btnContent" class="btn-content">
+                            <span>Generate Plan</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                            </svg>
+                        </span>
+                        <span id="btnLoader" class="loader hidden"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Prompts -->
+            <div class="quick-prompts">
+                <span class="prompts-label">Explore:</span>
+                <button type="button" class="chip" onclick="setPrompt('Plan a complete 7 days Japan trip from Bangladesh including flights, hotels and sightseeing under 2 lakhs.')">
+                    <span class="chip-icon">🇯🇵</span> Japan · 7 Days
+                </button>
+                <button type="button" class="chip" onclick="setPrompt('Plan a 5 days Dubai trip from Dhaka with flights, hotels and sightseeing.')">
+                    <span class="chip-icon">🇦🇪</span> Dubai · 5 Days
+                </button>
+                <button type="button" class="chip" onclick="setPrompt('Plan a 7 days Thailand trip from Bangladesh with budget hotels and sightseeing.')">
+                    <span class="chip-icon">🇹🇭</span> Thailand · Budget
+                </button>
+                <button type="button" class="chip" onclick="setPrompt('Give me all country flight info.')">
+                    <span class="chip-icon">✈️</span> Global Flights
+                </button>
+            </div>
+
+            <!-- Live Multi-Agent Progress Bar -->
+            <div id="agentProgress" class="agent-progress hidden" aria-live="polite">
+                <div class="progress-bar-track">
+                    <div id="progressFill" class="progress-bar-fill"></div>
+                </div>
+                <div class="agent-steps">
+                    <div class="agent-step active" data-step="0">
+                        <span class="step-indicator"></span>
+                        <span>Routing request</span>
+                    </div>
+                    <div class="agent-step" data-step="1">
+                        <span class="step-indicator"></span>
+                        <span>Searching flights</span>
+                    </div>
+                    <div class="agent-step" data-step="2">
+                        <span class="step-indicator"></span>
+                        <span>Finding hotels</span>
+                    </div>
+                    <div class="agent-step" data-step="3">
+                        <span class="step-indicator"></span>
+                        <span>Building itinerary</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Banner -->
+        <section id="errorBox" class="error-box hidden" role="alert"></section>
+
+        <!-- Result Section (Interactive Brochure + PDF Export) -->
+        <section id="resultSection" class="result-section hidden">
+            <div class="result-header">
+                <div class="result-meta">
+                    <span class="result-badge">Itinerary Ready</span>
+                    <h2>Your AI Travel Plan</h2>
+                    <p id="threadInfo">Thread ID: -</p>
+                </div>
+
+                <div class="result-actions">
+                    <button type="button" class="action-btn copy-btn" onclick="copyResult()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                        <span>Copy</span>
+                    </button>
+
+                    <button type="button" class="action-btn download-btn" onclick="downloadPDF()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+                        </svg>
+                        <span>Download PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="pdfContent" class="pdf-content"></div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <footer class="reveal delay-3">
+        Powered by <strong>FastAPI</strong> · <strong>LangGraph</strong> · <strong>Groq</strong> · <strong>PostgreSQL</strong> · <strong>Tavily</strong> · <strong>AviationStack</strong>
+    </footer>
+
+    <!-- Markdown Renderer -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- PDF Download Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Custom App Logic -->
+    <script src="/static/script.js"></script>
+</body>
+</html>

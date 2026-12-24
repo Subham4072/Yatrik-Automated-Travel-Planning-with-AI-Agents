@@ -1,0 +1,36 @@
+# ==========================================
+# YATRIK - AI Multi-Agent Travel Planner
+# ==========================================
+
+# LangChain & LangGraph
+langchain==1.7.0
+langgraph==1.3.5
+langchain-core
+langchain-groq
+langchain-tavily
+
+# LangGraph PostgreSQL Checkpoint
+langgraph-checkpoint-postgres==3.3.0
+
+# PostgreSQL
+psycopg[binary]==3.3.10
+psycopg-pool==3.3.4
+
+# Environment Variables
+python-dotenv==1.2.2
+
+# Search & HTTP Requests
+tavily-python==0.8.5
+requests==2.34.2
+
+# Travel Data
+airportsdata
+pycountry==26.2.16
+
+# Backend Framework
+fastapi==0.168.3
+uvicorn==0.58.0
+jinja2==3.1.6
+
+# PDF Generation
+reportlab
